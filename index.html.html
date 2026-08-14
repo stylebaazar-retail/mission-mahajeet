@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>Mission Mahajeet — Above Store, Thakurpukur</title>
+<style>
+:root{
+  --ink:#0f1b2d; --ink2:#2b3a51; --muted:#6b7a90; --line:#dde3ec;
+  --bg:#f2f5f9; --card:#ffffff; --brand:#14356b; --brand2:#1d4f9e;
+  --up:#0a7d46; --upbg:#e6f5ee; --down:#b3261e; --downbg:#fdeceb;
+  --warn:#8a5a00; --warnbg:#fff4dd; --radius:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg); color:var(--ink); font-size:15px; line-height:1.45;
+  -webkit-text-size-adjust:100%;
+}
+h1,h2,h3{margin:0 0 8px; line-height:1.2}
+h1{font-size:20px} h2{font-size:17px} h3{font-size:15px}
+a{color:var(--brand2)}
+.hide{display:none !important}
+
+/* ---------- Login ---------- */
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:linear-gradient(160deg,#14356b 0%,#0f1b2d 100%)}
+.loginCard{background:#fff;width:100%;max-width:400px;border-radius:14px;padding:22px;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.brandMark{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.loginCard h1{margin-top:6px;font-size:24px;color:var(--brand)}
+.loginCard .sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+.tabs{display:flex;gap:6px;background:#eef2f7;padding:4px;border-radius:9px;margin-bottom:16px}
+.tabs button{flex:1;border:0;background:transparent;padding:9px;border-radius:7px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+.tabs button.on{background:#fff;color:var(--brand);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+/* ---------- Shell ---------- */
+header.top{background:var(--brand);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;
+  position:sticky;top:0;z-index:40}
+header.top .t1{font-weight:700;font-size:16px;letter-spacing:.01em}
+header.top .t2{font-size:11px;opacity:.75;letter-spacing:.06em;text-transform:uppercase}
+header.top .spacer{flex:1}
+header.top .who{font-size:12px;text-align:right;opacity:.9;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iconbtn{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:8px;padding:7px 10px;font-size:13px;cursor:pointer}
+nav.tabsnav{background:#fff;border-bottom:1px solid var(--line);display:flex;gap:2px;overflow-x:auto;
+  position:sticky;top:52px;z-index:35;-webkit-overflow-scrolling:touch}
+nav.tabsnav button{border:0;background:transparent;padding:12px 14px;white-space:nowrap;font-size:14px;
+  font-weight:600;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer}
+nav.tabsnav button.on{color:var(--brand);border-bottom-color:var(--brand)}
+main{padding:14px;max-width:1180px;margin:0 auto;padding-bottom:60px}
+
+/* ---------- Cards & forms ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:14px}
+.card > .cardhd{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.cardhd h2,.cardhd h3{margin:0}
+.cardhd .spacer{flex:1}
+.sec{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:16px 0 8px}
+label{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:15px;
+  font-family:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand2);outline-offset:0;border-color:var(--brand2)}
+textarea{min-height:74px;resize:vertical}
+.grid{display:grid;gap:10px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:640px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:380px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row > *{flex:1;min-width:120px}
+button.btn{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:11px 16px;font-size:15px;
+  font-weight:600;cursor:pointer;width:100%}
+button.btn:hover{background:var(--brand2)}
+button.btn:disabled{opacity:.55;cursor:not-allowed}
+button.ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+button.danger{background:var(--down)}
+button.sm{width:auto;padding:8px 12px;font-size:13px}
+.calc{background:#eef2f7;border-radius:8px;padding:9px 10px;font-size:13px;font-weight:700;color:var(--brand);
+  display:flex;justify-content:space-between;align-items:center}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700}
+.up{color:var(--up);background:var(--upbg)} .down{color:var(--down);background:var(--downbg)}
+.warnp{color:var(--warn);background:var(--warnbg)}
+.muted{color:var(--muted);font-size:13px}
+.empty{padding:24px 12px;text-align:center;color:var(--muted);font-size:14px}
+
+/* ---------- KPI cards ---------- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+.kpi .k{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.kpi .v{font-size:22px;font-weight:800;margin-top:4px;color:var(--brand)}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* ---------- Tables ---------- */
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+th{background:#eef2f7;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);
+  position:sticky;top:0;z-index:2}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:1;
+  box-shadow:1px 0 0 var(--line)}
+th:first-child{background:#eef2f7;z-index:3}
+tbody tr:nth-child(even) td{background:#fafbfd}
+tbody tr:nth-child(even) td:first-child{background:#fafbfd}
+tfoot td{font-weight:800;background:#eef2f7 !important}
+td.g{color:var(--up);font-weight:700} td.r{color:var(--down);font-weight:700}
+
+/* ---------- Charts ---------- */
+.chartbox{position:relative;height:280px}
+@media(max-width:640px){.chartbox{height:240px}}
+
+/* ---------- Toast / overlay / modal ---------- */
+#toaster{position:fixed;left:12px;right:12px;bottom:16px;z-index:100;display:flex;flex-direction:column;gap:8px;
+  align-items:center;pointer-events:none}
+.toast{background:var(--ink);color:#fff;padding:11px 16px;border-radius:9px;font-size:14px;max-width:520px;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);animation:pop .18s ease-out}
+.toast.ok{background:var(--up)} .toast.err{background:var(--down)}
+@keyframes pop{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+#overlay{position:fixed;inset:0;background:rgba(15,27,45,.55);z-index:90;display:flex;align-items:center;
+  justify-content:center;padding:18px}
+.spin{width:34px;height:34px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;
+  animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#overlay .msg{color:#fff;margin-top:12px;font-size:14px;text-align:center}
+#overlay .box{display:flex;flex-direction:column;align-items:center}
+.modal{background:#fff;border-radius:12px;padding:18px;max-width:460px;width:100%;max-height:86vh;overflow:auto}
+.modal h3{margin-bottom:10px}
+.modal .acts{display:flex;gap:8px;margin-top:14px}
+.modal .acts button{flex:1}
+@media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+
+/* ---------- Lists ---------- */
+.item{border:1px solid var(--line);border-radius:9px;padding:11px;margin-bottom:9px;background:#fff}
+.item .hd{display:flex;gap:8px;align-items:center;margin-bottom:5px;flex-wrap:wrap}
+.item .nm{font-weight:700}
+.item .dt{font-size:12px;color:var(--muted)}
+.item .bd{font-size:14px;white-space:pre-wrap}
+.qbox{background:#eef2f7;border-radius:8px;padding:9px;font-size:14px;margin-top:6px}
+.setup{max-width:640px;margin:40px auto;background:#fff;border-radius:12px;padding:20px;border:1px solid var(--line)}
+code{background:#eef2f7;padding:2px 5px;border-radius:5px;font-size:13px;word-break:break-all}
+pre{background:#0f1b2d;color:#e6edf7;padding:12px;border-radius:9px;overflow:auto;font-size:12px}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div id="loginScreen">
+  <div class="loginCard">
+    <div class="brandMark">Above Store · Thakurpukur</div>
+    <h1>Mission Mahajeet</h1>
+    <div class="sub">Staff performance management</div>
+
+    <div class="tabs">
+      <button id="tabStaff" class="on" onclick="switchLogin('staff')">Staff</button>
+      <button id="tabAdmin" onclick="switchLogin('admin')">Admin</button>
+    </div>
+
+    <div id="staffLogin">
+      <div style="margin-bottom:10px">
+        <label for="loginName">Your name</label>
+        <select id="loginName"><option value="">Loading staff…</option></select>
+      </div>
+      <div style="margin-bottom:14px">
+        <label for="loginPw">Password</label>
+        <input id="loginPw" type="password" inputmode="numeric" placeholder="Default 54321"
+               onkeydown="if(event.key==='Enter')doStaffLogin()">
+      </div>
+      <button class="btn" onclick="doStaffLogin()">Sign in</button>
+    </div>
+
+    <div id="adminLogin" class="hide">
+      <div style="margin-bottom:10px">
+        <label for="admId">Admin ID</label>
+        <input id="admId" autocapitalize="none" autocomplete="username" placeholder="admin">
+      </div>
+      <div style="margin-bottom:14px">
+        <label for="admPw">Password</label>
+        <input id="admPw" type="password" autocomplete="current-password"
+               onkeydown="if(event.key==='Enter')doAdminLogin()">
+      </div>
+      <button class="btn" onclick="doAdminLogin()">Sign in</button>
+    </div>
+
+    <div id="loginMsg" class="muted" style="margin-top:12px;min-height:18px"></div>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app" class="hide">
+  <header class="top">
+    <div>
+      <div class="t1">Mission Mahajeet</div>
+      <div class="t2">Above Store · Thakurpukur</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="who" id="whoAmI"></div>
+    <button class="iconbtn" onclick="logout()">Exit</button>
+  </header>
+  <nav class="tabsnav" id="navBar"></nav>
+  <main id="view"></main>
+</div>
+
+<!-- ================= OVERLAYS ================= -->
+<div id="overlay" class="hide"><div class="box"><div class="spin"></div><div class="msg" id="overlayMsg">Loading…</div></div></div>
+<div id="modalHost" class="hide"></div>
+<div id="toaster"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<script>
+/* =========================================================================
+   1. CONFIG  —  paste your Firebase web config below, nothing else to edit
+   ========================================================================= */
+const FIREBASE_CONFIG = {
+  apiKey: "PASTE_API_KEY",
+  authDomain: "PASTE_PROJECT.firebaseapp.com",
+  projectId: "PASTE_PROJECT_ID",
+  storageBucket: "PASTE_PROJECT.appspot.com",
+  messagingSenderId: "PASTE_SENDER_ID",
+  appId: "PASTE_APP_ID"
+};
+
+const STORE_NAME     = "Above Store, Thakurpukur";
+const DEFAULT_STAFF_PW = "54321";
+const DEFAULT_ADMIN_ID = "admin";
+const DEFAULT_ADMIN_PW = "Mahajeet2026";
+const CLOUD_TIMEOUT_MS = 12000;
+
+/* =========================================================================
+   2. SHA-256  —  pure JS. crypto.subtle is unavailable on some mobile
+      browser contexts (non-HTTPS, older WebViews), so hashes must be
+      computed identically on every device. Do not replace this.
+   ========================================================================= */
+function sha256(ascii){
+  function rr(v,a){return (v>>>a)|(v<<(32-a));}
+  var mp=Math.pow, maxW=mp(2,32), res='', words=[], asciiBitLength=ascii.length*8;
+  var h=sha256.h=sha256.h||[], k=sha256.k=sha256.k||[], primeCounter=k.length, isComposite={};
+  for(var candidate=2;primeCounter<64;candidate++){
+    if(!isComposite[candidate]){
+      for(var i=0;i<313;i+=candidate) isComposite[i]=candidate;
+      h[primeCounter]=(mp(candidate,.5)*maxW)|0;
+      k[primeCounter++]=(mp(candidate,1/3)*maxW)|0;
+    }
+  }
+  ascii+='\x80';
+  while(ascii.length%64-56) ascii+='\x00';
+  for(i=0;i<ascii.length;i++){
+    var j=ascii.charCodeAt(i);
+    if(j>>8) return '';
+    words[i>>2]|=j<<((3-i)%4)*8;
+  }
+  words[words.length]=((asciiBitLength/maxW)|0);
+  words[words.length]=(asciiBitLength);
+  for(var j=0;j<words.length;){
+    var w=words.slice(j,j+=16), oldHash=h;
+    h=h.slice(0,8);
+    for(i=0;i<64;i++){
+      var w15=w[i-15], w2=w[i-2];
+      var a=h[0], e=h[4];
+      var temp1=h[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&h[5])^((~e)&h[6]))+k[i]+
+        (w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      var temp2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&h[1])^(a&h[2])^(h[1]&h[2]));
+      h=[(temp1+temp2)|0].concat(h);
+      h[4]=(h[4]+temp1)|0;
+    }
+    for(i=0;i<8;i++) h[i]=(h[i]+oldHash[i])|0;
+  }
+  for(i=0;i<8;i++){
+    for(j=3;j+1;j--){
+      var b=(h[i]>>(j*8))&255;
+      res+=((b<16)?0:'')+b.toString(16);
+    }
+  }
+  return res;
+}
+const hashPw = p => sha256(String(p));
+
+/* =========================================================================
+   3. HELPERS
+   ========================================================================= */
+const $  = id => document.getElementById(id);
+const n  = v => { const x = parseFloat(v); return isFinite(x) ? x : 0; };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g,
+  c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// safe to drop inside a JS string that sits in an HTML attribute (names like O'Brien)
+const jsq = s => esc(String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+const fmt = v => { const x = n(v); return x === 0 ? '0' : Math.round(x).toLocaleString('en-IN'); };
+const pctTxt = v => (isFinite(v) ? v.toFixed(1) : '0.0') + '%';
+const pct = (a, t) => n(t) > 0 ? (n(a) / n(t)) * 100 : 0;
+const lfl = (ty, ly) => n(ly) > 0 ? ((n(ty) - n(ly)) / n(ly)) * 100 : 0;
+const slug = s => String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+
+function todayISO(){
+  const d = new Date(), z = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+  return z.toISOString().slice(0, 10);
+}
+function isoWeek(dateStr){
+  const d = new Date(dateStr + 'T00:00:00');
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const day = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - day);
+  const yStart = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+  const wk = Math.ceil((((t - yStart) / 86400000) + 1) / 7);
+  return t.getUTCFullYear() + '-W' + String(wk).padStart(2, '0');
+}
+function weekStart(dateStr){                    // Monday of that week
+  const d = new Date(dateStr + 'T00:00:00');
+  const day = d.getDay() || 7;
+  d.setDate(d.getDate() - day + 1);
+  return d.toISOString().slice(0, 10);
+}
+const monthStart = ds => ds.slice(0, 8) + '01';
+const yearStart  = ds => ds.slice(0, 4) + '-01-01';
+const ymOf       = ds => ds.slice(0, 7);
+function prettyDate(ds){
+  const d = new Date(ds + 'T00:00:00');
+  return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+function rangeFor(mode, dateStr){
+  if (mode === 'FTD') return { from: dateStr, to: dateStr };
+  if (mode === 'WTD') return { from: weekStart(dateStr), to: dateStr };
+  if (mode === 'MTD') return { from: monthStart(dateStr), to: dateStr };
+  return { from: yearStart(dateStr), to: dateStr };
+}
+
+/* UI feedback */
+function toast(msg, kind){
+  const el = document.createElement('div');
+  el.className = 'toast ' + (kind || '');
+  el.textContent = msg;
+  $('toaster').appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+const busy = msg => { $('overlayMsg').textContent = msg || 'Loading…'; $('overlay').classList.remove('hide'); };
+const idle = () => $('overlay').classList.add('hide');
+
+function confirmBox(title, body, okLabel, onOk){
+  const host = $('modalHost');
+  host.className = '';
+  host.id = 'modalHost';
+  host.style.cssText = 'position:fixed;inset:0;background:rgba(15,27,45,.55);z-index:95;display:flex;align-items:center;justify-content:center;padding:18px';
+  host.innerHTML = '<div class="modal"><h3>' + esc(title) + '</h3><div class="muted">' + esc(body) +
+    '</div><div class="acts"><button class="btn ghost" onclick="closeModal()">Cancel</button>' +
+    '<button class="btn danger" id="mOk">' + esc(okLabel) + '</button></div></div>';
+  $('mOk').onclick = () => { closeModal(); onOk(); };
+}
+function closeModal(){ const h = $('modalHost'); h.innerHTML = ''; h.style.cssText = ''; h.className = 'hide'; }
+
+/* =========================================================================
+   4. DATA LAYER — the only place that talks to Firestore.
+      Swap this block for another backend and the rest of the app is unchanged.
+   ========================================================================= */
+const DB = (function(){
+  let fs = null;
+
+  const C = {
+    settings   : 'mm_settings',
+    staff      : 'mm_staff',
+    entries    : 'mm_entries',
+    monthly    : 'mm_monthly',
+    dms        : 'mm_dms',
+    qa         : 'mm_qa',
+    config     : 'mm_config',
+    selections : 'mm_selections'
+  };
+
+  const withTimeout = (p, label) => Promise.race([
+    p,
+    new Promise((_, rej) => setTimeout(
+      () => rej(new Error('Cloud timeout while ' + label + '. Check the internet connection and try again.')),
+      CLOUD_TIMEOUT_MS))
+  ]);
+
+  async function init(){
+    if (!FIREBASE_CONFIG.projectId || FIREBASE_CONFIG.projectId.indexOf('PASTE') === 0)
+      throw new Error('NO_CONFIG');
+    firebase.initializeApp(FIREBASE_CONFIG);
+    fs = firebase.firestore();
+    await withTimeout(firebase.auth().signInAnonymously(), 'connecting');
+    await bootstrap();
+  }
+
+  async function bootstrap(){
+    const s = await withTimeout(fs.collection(C.settings).doc('main').get(), 'loading settings');
+    if (!s.exists){
+      await fs.collection(C.settings).doc('main').set({
+        store: STORE_NAME,
+        adminId: DEFAULT_ADMIN_ID,
+        pwAdmin: hashPw(DEFAULT_ADMIN_PW),
+        pwStaffDefault: hashPw(DEFAULT_STAFF_PW),
+        createdAt: new Date().toISOString()
+      });
+    }
+    const q = await fs.collection(C.config).doc('questions').get();
+    if (!q.exists) await fs.collection(C.config).doc('questions').set({ list: SEED_QUESTIONS });
+    const i = await fs.collection(C.config).doc('initiatives').get();
+    if (!i.exists) await fs.collection(C.config).doc('initiatives').set({ options: SEED_INITIATIVES });
+    const st = await fs.collection(C.staff).limit(1).get();
+    if (st.empty){
+      const pw = hashPw(DEFAULT_STAFF_PW);
+      for (const s2 of SEED_STAFF){
+        await fs.collection(C.staff).doc(slug(s2.name)).set({
+          name: s2.name, department: s2.department, pwHash: pw,
+          isDefaultPw: true, active: true, createdAt: new Date().toISOString()
+        });
+      }
+    }
+  }
+
+  /* ---- settings & staff ---- */
+  const getSettings = async () =>
+    (await withTimeout(fs.collection(C.settings).doc('main').get(), 'loading settings')).data() || {};
+
+  const setSettings = obj => fs.collection(C.settings).doc('main').set(obj, { merge: true });
+
+  async function listStaff(){
+    const snap = await withTimeout(fs.collection(C.staff).get(), 'loading staff');
+    const out = [];
+    snap.forEach(d => out.push(Object.assign({ id: d.id }, d.data())));
+    return out.filter(s => s.active !== false).sort((a, b) => a.name.localeCompare(b.name));
+  }
+  const getStaff  = async id => { const d = await fs.collection(C.staff).doc(id).get(); return d.exists ? Object.assign({ id: d.id }, d.data()) : null; };
+  const addStaff  = (name, department) => fs.collection(C.staff).doc(slug(name)).set({
+      name: name.trim(), department, pwHash: hashPw(DEFAULT_STAFF_PW),
+      isDefaultPw: true, active: true, createdAt: new Date().toISOString() });
+  const removeStaff = id => fs.collection(C.staff).doc(id).delete();
+  const setStaffPw  = (id, pw, isDefault) => fs.collection(C.staff).doc(id)
+      .set({ pwHash: hashPw(pw), isDefaultPw: !!isDefault }, { merge: true });
+  const updateStaff = (id, obj) => fs.collection(C.staff).doc(id).set(obj, { merge: true });
+
+  /* ---- daily entries ---- */
+  const entryId = (staffId, date) => staffId + '__' + date;
+
+  async function getEntry(staffId, date){
+    const d = await withTimeout(fs.collection(C.entries).doc(entryId(staffId, date)).get(), 'loading the entry');
+    return d.exists ? d.data() : null;
+  }
+  async function saveEntry(e){
+    await withTimeout(fs.collection(C.entries).doc(entryId(e.staffId, e.date))
+      .set(Object.assign({}, e, { updatedAt: new Date().toISOString() })), 'saving the entry');
+    await rebuildMonthly(e.staffId, e.staffName, e.department, ymOf(e.date));
+  }
+  async function getEntries(from, to){
+    const snap = await withTimeout(
+      fs.collection(C.entries).where('date', '>=', from).where('date', '<=', to).get(), 'loading entries');
+    const out = [];
+    snap.forEach(d => out.push(d.data()));
+    return out;
+  }
+
+  /* ---- monthly rollups (keeps YTD reads inside the free tier) ---- */
+  async function rebuildMonthly(staffId, staffName, department, ym){
+    const from = ym + '-01', to = ym + '-31';
+    const all  = await getEntries(from, to);
+    const mine = all.filter(e => e.staffId === staffId);
+    const agg  = aggregate(mine);
+    await fs.collection(C.monthly).doc(staffId + '__' + ym).set(
+      Object.assign({ staffId, staffName, department, ym, days: mine.length }, agg));
+  }
+  async function getMonthly(year){
+    const snap = await withTimeout(
+      fs.collection(C.monthly).where('ym', '>=', year + '-01').where('ym', '<=', year + '-12').get(),
+      'loading the yearly rollup');
+    const out = [];
+    snap.forEach(d => out.push(d.data()));
+    return out;
+  }
+
+  /* ---- weekly DMS review ---- */
+  const dmsId  = (staffId, week) => staffId + '__' + week;
+  const saveDMS = d => withTimeout(fs.collection(C.dms).doc(dmsId(d.staffId, d.week))
+      .set(Object.assign({}, d, { updatedAt: new Date().toISOString() })), 'saving the review');
+  async function getDMS(staffId, week){
+    const d = await fs.collection(C.dms).doc(dmsId(staffId, week)).get();
+    return d.exists ? d.data() : null;
+  }
+  async function listDMS(week){
+    const snap = await withTimeout(fs.collection(C.dms).where('week', '==', week).get(), 'loading reviews');
+    const out = [];
+    snap.forEach(d => out.push(d.data()));
+    return out;
+  }
+  async function listDMSForStaff(staffId){
+    const snap = await withTimeout(fs.collection(C.dms).where('staffId', '==', staffId).get(), 'loading reviews');
+    const out = [];
+    snap.forEach(d => out.push(d.data()));
+    return out.sort((a, b) => b.week.localeCompare(a.week));
+  }
+
+  /* ---- Q&A ---- */
+  const askQuestion = q => withTimeout(fs.collection(C.qa).add(Object.assign({}, q, {
+      status: 'pending', answer: '', askedAt: new Date().toISOString() })), 'sending the question');
+  const answerQuestion = (id, answer) => withTimeout(fs.collection(C.qa).doc(id)
+      .set({ answer, status: 'answered', answeredAt: new Date().toISOString() }, { merge: true }), 'saving the answer');
+  const deleteQuestion = id => fs.collection(C.qa).doc(id).delete();
+  async function listQA(staffId){
+    let ref = fs.collection(C.qa);
+    if (staffId) ref = ref.where('staffId', '==', staffId);
+    const snap = await withTimeout(ref.get(), 'loading questions');
+    const out = [];
+    snap.forEach(d => out.push(Object.assign({ id: d.id }, d.data())));
+    return out.sort((a, b) => String(b.askedAt).localeCompare(String(a.askedAt)));
+  }
+
+  /* ---- question bank & initiatives ---- */
+  async function getQuestionBank(){
+    const d = await withTimeout(fs.collection(C.config).doc('questions').get(), 'loading the question list');
+    return (d.data() || {}).list || [];
+  }
+  const setQuestionBank = list => fs.collection(C.config).doc('questions').set({ list });
+
+  async function getInitiatives(){
+    const d = await withTimeout(fs.collection(C.config).doc('initiatives').get(), 'loading initiatives');
+    return (d.data() || {}).options || [];
+  }
+  const setInitiatives = options => fs.collection(C.config).doc('initiatives').set({ options });
+
+  const chooseInitiative = s => withTimeout(fs.collection(C.selections).doc(s.staffId + '__' + s.week)
+      .set(Object.assign({}, s, { selectedAt: new Date().toISOString() })), 'saving your initiative');
+  async function listSelections(week){
+    const snap = await withTimeout(fs.collection(C.selections).where('week', '==', week).get(), 'loading selections');
+    const out = [];
+    snap.forEach(d => out.push(d.data()));
+    return out;
+  }
+  async function listSelectionsForStaff(staffId){
+    const snap = await withTimeout(fs.collection(C.selections).where('staffId', '==', staffId).get(), 'loading your initiatives');
+    const out = [];
+    snap.forEach(d => out.push(d.data()));
+    return out.sort((a, b) => b.week.localeCompare(a.week));
+  }
+
+  return { init, getSettings, setSettings, listStaff, getStaff, addStaff, removeStaff, setStaffPw, updateStaff,
+           getEntry, saveEntry, getEntries, getMonthly, rebuildMonthly,
+           saveDMS, getDMS, listDMS, listDMSForStaff,
+           askQuestion, answerQuestion, deleteQuestion, listQA,
+           getQuestionBank, setQuestionBank, getInitiatives, setInitiatives,
+           chooseInitiative, listSelections, listSelectionsForStaff };
+})();
+
+/* =========================================================================
+   5. SEED DATA
+   ========================================================================= */
+const SEED_STAFF = [
+  { name: 'Rakesh Das',      department: 'TY' },
+  { name: 'Sujata Mondal',   department: 'TY' },
+  { name: 'Amit Halder',     department: 'LY' },
+  { name: 'Priya Naskar',    department: 'LY' },
+  { name: 'Sanjay Purkait',  department: 'TY' }
+];
+
+const SEED_QUESTIONS = [
+  'How can I improve my KPI scores?',
+  'What is the growth path for my role?',
+  'How do I qualify for monthly recognition?',
+  'What are the key metrics for promotion?',
+  'How is my incentive calculated?',
+  'How can I increase my ATV and bill value?',
+  'What is the best way to convert walk-ins into billing?',
+  'How do I improve my staff coding numbers?',
+  'What should I do to raise my NPS score?',
+  'How can I sell more accessories with every bill?',
+  'What is the right way to pitch a 5K+ bill?',
+  'How do I handle a customer who says the price is high?',
+  'Which product knowledge training is available for me?',
+  'How can I improve my Fynd order handling?',
+  'What are my areas of improvement from the last DMS review?'
+];
+
+const SEED_INITIATIVES = [
+  'Focus on accessories upselling with every bill',
+  'Improve 5K+ bill count',
+  'NPS follow-up calls to last week\u2019s customers',
+  'Increase staff coding on every transaction',
+  'Push 1K bracket customers into the 2K bracket',
+  'Faster Fynd order picking and dispatch',
+  'Greet and assist every walk-in within 30 seconds',
+  'Rebuild the repeat-customer call list'
+];
+
+/* =========================================================================
+   6. AGGREGATION  —  SUM / SUM methodology
+   ========================================================================= */
+function emptyAgg(){
+  return {
+    sale:  { ly: 0, target: 0, ach: 0 },
+    coding:{ t: 0, a: 0 },
+    fynd:  { t: 0, a: 0 },
+    nps:   { t: 0, a: 0, days: 0 },
+    bills: { oneK:{t:0,a:0}, twoK:{t:0,a:0}, threeK:{t:0,a:0}, fiveK:{t:0,a:0}, tenK:{t:0,a:0} },
+    acc:   { t: 0, a: 0 }
+  };
+}
+function addEntry(g, e){
+  const s = e.sale || {}, b = e.bills || {};
+  g.sale.ly     += n(s.ly);      g.sale.target += n(s.target);   g.sale.ach += n(s.ach);
+  g.coding.t    += n((e.coding||{}).t);  g.coding.a += n((e.coding||{}).a);
+  g.fynd.t      += n((e.fynd||{}).t);    g.fynd.a   += n((e.fynd||{}).a);
+  g.nps.t       += n((e.nps||{}).t);     g.nps.a    += n((e.nps||{}).a);
+  if (n((e.nps||{}).a) > 0 || n((e.nps||{}).t) > 0) g.nps.days += 1;
+  ['oneK','twoK','threeK','fiveK','tenK'].forEach(k => {
+    g.bills[k].t += n((b[k]||{}).t); g.bills[k].a += n((b[k]||{}).a);
+  });
+  g.acc.t += n((e.acc||{}).t); g.acc.a += n((e.acc||{}).a);
+  return g;
+}
+function addAgg(g, x){
+  if (!x) return g;
+  const s = x.sale || {};
+  g.sale.ly += n(s.ly); g.sale.target += n(s.target); g.sale.ach += n(s.ach);
+  g.coding.t += n((x.coding||{}).t); g.coding.a += n((x.coding||{}).a);
+  g.fynd.t   += n((x.fynd||{}).t);   g.fynd.a   += n((x.fynd||{}).a);
+  g.nps.t    += n((x.nps||{}).t);    g.nps.a    += n((x.nps||{}).a);
+  g.nps.days += n((x.nps||{}).days);
+  ['oneK','twoK','threeK','fiveK','tenK'].forEach(k => {
+    g.bills[k].t += n(((x.bills||{})[k]||{}).t);
+    g.bills[k].a += n(((x.bills||{})[k]||{}).a);
+  });
+  g.acc.t += n((x.acc||{}).t); g.acc.a += n((x.acc||{}).a);
+  return g;
+}
+const aggregate = list => list.reduce((g, e) => addEntry(g, e), emptyAgg());
+const npsAvg = g => g.nps.days > 0 ? { t: g.nps.t / g.nps.days, a: g.nps.a / g.nps.days } : { t: 0, a: 0 };
+
+/* =========================================================================
+   7. SESSION STATE  (in memory — closing the tab signs the user out)
+   ========================================================================= */
+const S = {
+  role: null,            // 'staff' | 'admin'
+  staff: null,           // staff record when role === 'staff'
+  settings: {},
+  staffList: [],
+  tab: null,
+  charts: []
+};
+function killCharts(){ S.charts.forEach(c => { try { c.destroy(); } catch(e){} }); S.charts = []; }
+
+/* =========================================================================
+   8. AUTH
+   ========================================================================= */
+function switchLogin(which){
+  const isStaff = which === 'staff';
+  $('tabStaff').classList.toggle('on', isStaff);
+  $('tabAdmin').classList.toggle('on', !isStaff);
+  $('staffLogin').classList.toggle('hide', !isStaff);
+  $('adminLogin').classList.toggle('hide', isStaff);
+  $('loginMsg').textContent = '';
+}
+
+async function doStaffLogin(){
+  const id = $('loginName').value, pw = $('loginPw').value;
+  if (!id)  return ($('loginMsg').textContent = 'Choose your name from the list.');
+  if (!pw)  return ($('loginMsg').textContent = 'Enter your password.');
+  busy('Signing in…');
+  try {
+    const st = await DB.getStaff(id);
+    if (!st) throw new Error('That staff record no longer exists. Ask the admin to add you again.');
+    if (st.pwHash !== hashPw(pw)) throw new Error('Wrong password. Default is ' + DEFAULT_STAFF_PW + '.');
+    S.role = 'staff'; S.staff = st;
+    startApp();
+    if (st.isDefaultPw) toast('You are on the default password. Change it under Password.', '');
+  } catch (e){
+    $('loginMsg').textContent = e.message;
+  } finally { idle(); }
+}
+
+async function doAdminLogin(){
+  const id = $('admId').value.trim(), pw = $('admPw').value;
+  busy('Signing in…');
+  try {
+    const s = await DB.getSettings();
+    if (id !== (s.adminId || DEFAULT_ADMIN_ID) || s.pwAdmin !== hashPw(pw))
+      throw new Error('Admin ID or password is wrong.');
+    S.role = 'admin'; S.staff = null; S.settings = s;
+    startApp();
+  } catch (e){
+    $('loginMsg').textContent = e.message;
+  } finally { idle(); }
+}
+
+function logout(){
+  confirmBox('Sign out', 'You will need to sign in again to continue.', 'Sign out', () => {
+    S.role = null; S.staff = null; S.tab = null; killCharts();
+    $('app').classList.add('hide');
+    $('loginScreen').classList.remove('hide');
+    $('loginPw').value = ''; $('admPw').value = ''; $('loginMsg').textContent = '';
+  });
+}
+
+/* =========================================================================
+   9. NAVIGATION
+   ========================================================================= */
+const STAFF_TABS = [
+  ['entry',     'Daily entry'],
+  ['reports',   'My reports'],
+  ['dms',       'DMS review'],
+  ['qa',        'Ask & learn'],
+  ['initiative','My initiative'],
+  ['password',  'Password']
+];
+const ADMIN_TABS = [
+  ['dash',      'Dashboard'],
+  ['reports',   'Reports'],
+  ['ranking',   'Ranking'],
+  ['compliance','Compliance'],
+  ['dms',       'DMS review'],
+  ['qa',        'Q&A'],
+  ['initiative','Initiatives'],
+  ['staff',     'Staff'],
+  ['settings',  'Settings']
+];
+
+function startApp(){
+  $('loginScreen').classList.add('hide');
+  $('app').classList.remove('hide');
+  $('whoAmI').textContent = S.role === 'admin' ? 'Admin' : S.staff.name + ' · ' + S.staff.department;
+  const tabs = S.role === 'admin' ? ADMIN_TABS : STAFF_TABS;
+  $('navBar').innerHTML = tabs.map(t =>
+    '<button data-tab="' + t[0] + '" onclick="go(\'' + t[0] + '\')">' + esc(t[1]) + '</button>').join('');
+  go(tabs[0][0]);
+}
+
+function go(tab){
+  S.tab = tab; killCharts();
+  document.querySelectorAll('#navBar button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  window.scrollTo(0, 0);
+  const map = S.role === 'admin'
+    ? { dash: adminDash, reports: adminReports, ranking: adminRanking, compliance: adminCompliance,
+        dms: adminDMS, qa: adminQA, initiative: adminInitiatives, staff: adminStaff, settings: adminSettings }
+    : { entry: staffEntry, reports: staffReports, dms: staffDMS, qa: staffQA,
+        initiative: staffInitiative, password: staffPassword };
+  (map[tab] || (() => { $('view').innerHTML = ''; }))();
+}
+function fail(err){
+  console.error(err);
+  $('view').innerHTML = '<div class="card"><h2>Could not load this screen</h2><div class="muted">' +
+    esc(err.message || String(err)) + '</div><br><button class="btn ghost sm" onclick="go(S.tab)">Try again</button></div>';
+}
+
+/* =========================================================================
+   10. STAFF — DAILY ENTRY
+   ========================================================================= */
+let autosaveTimer = null, formDirty = false;
+
+function numField(label, id, ph){
+  return '<div><label for="' + id + '">' + esc(label) + '</label>' +
+         '<input id="' + id + '" type="number" inputmode="decimal" step="any" placeholder="' + (ph || '0') +
+         '" oninput="recalc()"></div>';
+}
+
+async function staffEntry(){
+  $('view').innerHTML = '<div class="card"><div class="muted">Loading today\u2019s entry…</div></div>';
+  try {
+    const date = todayISO();
+    $('view').innerHTML =
+      '<div class="card">' +
+        '<div class="cardhd"><h2>Daily entry</h2><div class="spacer"></div>' +
+          '<div class="pill warnp" id="saveState">Not saved</div></div>' +
+        '<div class="row">' +
+          '<div><label for="entryDate">Date</label><input id="entryDate" type="date" value="' + date +
+            '" max="' + date + '" onchange="loadEntry()"></div>' +
+          '<div><label for="entryDept">Department</label><select id="entryDept" onchange="markDirty()">' +
+            ['LY','TY'].map(d => '<option value="' + d + '"' + (S.staff.department === d ? ' selected' : '') + '>' + d + '</option>').join('') +
+          '</select></div>' +
+        '</div>' +
+
+        '<div class="sec">1 · Department sale</div>' +
+        '<div class="grid g3">' + numField('LY sale (\u20b9)','sale_ly') + numField('Target (\u20b9)','sale_target') + numField('TY achievement (\u20b9)','sale_ach') + '</div>' +
+        '<div class="grid g2" style="margin-top:8px">' +
+          '<div class="calc"><span>Achievement</span><span id="c_sale">0.0%</span></div>' +
+          '<div class="calc"><span>LFL growth</span><span id="c_lfl">0.0%</span></div>' +
+        '</div>' +
+
+        '<div class="sec">2 · Staff coding</div>' +
+        '<div class="grid g2">' + numField('Target','coding_t') + numField('Achievement','coding_a') + '</div>' +
+        '<div class="calc" style="margin-top:8px"><span>Achievement</span><span id="c_coding">0.0%</span></div>' +
+
+        '<div class="sec">3 · Fynd</div>' +
+        '<div class="grid g2">' + numField('Target','fynd_t') + numField('Achievement','fynd_a') + '</div>' +
+        '<div class="calc" style="margin-top:8px"><span>Achievement</span><span id="c_fynd">0.0%</span></div>' +
+
+        '<div class="sec">4 · NPS</div>' +
+        '<div class="grid g2">' + numField('Target score','nps_t') + numField('Achieved score','nps_a') + '</div>' +
+        '<div class="calc" style="margin-top:8px"><span>Achievement</span><span id="c_nps">0.0%</span></div>' +
+
+        '<div class="sec">5 · Bracket-wise bills</div>' +
+        '<div class="grid g2">' + numField('1K bills target','b1_t') + numField('1K bills done','b1_a') + '</div>' +
+        '<div class="calc" style="margin:8px 0"><span>1K achievement</span><span id="c_b1">0.0%</span></div>' +
+        '<div class="grid g2">' + numField('2K bills target','b2_t') + numField('2K bills done','b2_a') + '</div>' +
+        '<div class="calc" style="margin:8px 0"><span>2K achievement</span><span id="c_b2">0.0%</span></div>' +
+        '<div class="grid g2">' + numField('3K bills target','b3_t') + numField('3K bills done','b3_a') + '</div>' +
+        '<div class="calc" style="margin-top:8px"><span>3K achievement</span><span id="c_b3">0.0%</span></div>' +
+
+        '<div class="sec">6 · High-value bills</div>' +
+        '<div class="grid g2">' + numField('5K bills target','b5_t') + numField('5K bills done','b5_a') + '</div>' +
+        '<div class="grid g2" style="margin-top:10px">' + numField('10K bills target','b10_t') + numField('10K bills done','b10_a') + '</div>' +
+        '<div class="grid g2" style="margin-top:8px">' +
+          '<div class="calc"><span>5K</span><span id="c_b5">0.0%</span></div>' +
+          '<div class="calc"><span>10K</span><span id="c_b10">0.0%</span></div>' +
+        '</div>' +
+
+        '<div class="sec">7 · Accessories</div>' +
+        '<div class="grid g2">' + numField('Target qty','acc_t') + numField('Qty sold','acc_a') + '</div>' +
+        '<div class="calc" style="margin-top:8px"><span>Achievement</span><span id="c_acc">0.0%</span></div>' +
+
+        '<div class="sec">8 · Remarks</div>' +
+        '<textarea id="remarks" placeholder="Anything worth noting about today" oninput="markDirty()"></textarea>' +
+
+        '<div style="margin-top:14px"><button class="btn" id="saveBtn" onclick="submitEntry()">Save entry</button></div>' +
+        '<div class="muted" style="margin-top:8px">Saving again for the same date updates that day\u2019s entry.</div>' +
+      '</div>';
+    await loadEntry();
+    clearInterval(autosaveTimer);
+    autosaveTimer = setInterval(() => { if (formDirty && S.tab === 'entry') submitEntry(true); }, 60000);
+  } catch(e){ fail(e); }
+}
+
+function markDirty(){
+  formDirty = true;
+  const el = $('saveState');
+  if (el){ el.textContent = 'Unsaved changes'; el.className = 'pill warnp'; }
+}
+function recalc(){
+  markDirty();
+  const set = (id, v) => { const el = $(id); if (el) el.textContent = pctTxt(v); };
+  set('c_sale',   pct($('sale_ach').value, $('sale_target').value));
+  const l = lfl($('sale_ach').value, $('sale_ly').value);
+  const le = $('c_lfl');
+  le.textContent = (l >= 0 ? '+' : '') + pctTxt(l);
+  le.style.color = l >= 0 ? 'var(--up)' : 'var(--down)';
+  set('c_coding', pct($('coding_a').value, $('coding_t').value));
+  set('c_fynd',   pct($('fynd_a').value,   $('fynd_t').value));
+  set('c_nps',    pct($('nps_a').value,    $('nps_t').value));
+  set('c_b1',     pct($('b1_a').value,  $('b1_t').value));
+  set('c_b2',     pct($('b2_a').value,  $('b2_t').value));
+  set('c_b3',     pct($('b3_a').value,  $('b3_t').value));
+  set('c_b5',     pct($('b5_a').value,  $('b5_t').value));
+  set('c_b10',    pct($('b10_a').value, $('b10_t').value));
+  set('c_acc',    pct($('acc_a').value, $('acc_t').value));
+}
+function fillForm(e){
+  const v = (id, val) => { const el = $(id); if (el) el.value = (val === 0 || val) ? val : ''; };
+  const s = (e && e.sale) || {}, b = (e && e.bills) || {};
+  v('sale_ly', s.ly); v('sale_target', s.target); v('sale_ach', s.ach);
+  v('coding_t', (e.coding||{}).t); v('coding_a', (e.coding||{}).a);
+  v('fynd_t', (e.fynd||{}).t);     v('fynd_a', (e.fynd||{}).a);
+  v('nps_t', (e.nps||{}).t);       v('nps_a', (e.nps||{}).a);
+  v('b1_t', (b.oneK||{}).t);   v('b1_a', (b.oneK||{}).a);
+  v('b2_t', (b.twoK||{}).t);   v('b2_a', (b.twoK||{}).a);
+  v('b3_t', (b.threeK||{}).t); v('b3_a', (b.threeK||{}).a);
+  v('b5_t', (b.fiveK||{}).t);  v('b5_a', (b.fiveK||{}).a);
+  v('b10_t', (b.tenK||{}).t);  v('b10_a', (b.tenK||{}).a);
+  v('acc_t', (e.acc||{}).t);   v('acc_a', (e.acc||{}).a);
+  $('remarks').value = e.remarks || '';
+  if (e.department) $('entryDept').value = e.department;
+}
+async function loadEntry(){
+  const date = $('entryDate').value;
+  busy('Loading that day…');
+  try {
+    const e = await DB.getEntry(S.staff.id, date);
+    fillForm(e || {});
+    recalc();
+    formDirty = false;
+    $('saveState').textContent = e ? 'Saved earlier today' : 'Not saved';
+    $('saveState').className = 'pill ' + (e ? 'up' : 'warnp');
+  } catch(err){ toast(err.message, 'err'); }
+  finally { idle(); }
+}
+function readForm(){
+  return {
+    staffId: S.staff.id, staffName: S.staff.name,
+    department: $('entryDept').value,
+    date: $('entryDate').value,
+    ym: ymOf($('entryDate').value),
+    week: isoWeek($('entryDate').value),
+    sale:  { ly: n($('sale_ly').value), target: n($('sale_target').value), ach: n($('sale_ach').value) },
+    coding:{ t: n($('coding_t').value), a: n($('coding_a').value) },
+    fynd:  { t: n($('fynd_t').value),   a: n($('fynd_a').value) },
+    nps:   { t: n($('nps_t').value),    a: n($('nps_a').value) },
+    bills: {
+      oneK:  { t: n($('b1_t').value),  a: n($('b1_a').value) },
+      twoK:  { t: n($('b2_t').value),  a: n($('b2_a').value) },
+      threeK:{ t: n($('b3_t').value),  a: n($('b3_a').value) },
+      fiveK: { t: n($('b5_t').value),  a: n($('b5_a').value) },
+      tenK:  { t: n($('b10_t').value), a: n($('b10_a').value) }
+    },
+    acc: { t: n($('acc_t').value), a: n($('acc_a').value) },
+    remarks: $('remarks').value.trim()
+  };
+}
+async function submitEntry(silent){
+  const e = readForm();
+  if (!silent && e.sale.ach === 0 && e.sale.target === 0)
+    return toast('Enter at least the department target and achievement.', 'err');
+  if (!silent) { busy('Saving…'); $('saveBtn').disabled = true; }
+  try {
+    await DB.saveEntry(e);
+    formDirty = false;
+    $('saveState').textContent = silent ? 'Auto-saved' : 'Saved';
+    $('saveState').className = 'pill up';
+    if (!silent) toast('Entry saved for ' + prettyDate(e.date), 'ok');
+  } catch(err){ toast(err.message, 'err'); }
+  finally { if (!silent) { idle(); const b = $('saveBtn'); if (b) b.disabled = false; } }
+}
+
+/* =========================================================================
+   11. REPORT ENGINE  (shared by staff and admin)
+   ========================================================================= */
+async function buildReport(mode, dateStr, onlyStaffId){
+  const rows = new Map();
+  const touch = (id, name, dept) => {
+    if (!rows.has(id)) rows.set(id, { staffId: id, staffName: name, department: dept, days: 0, agg: emptyAgg() });
+    return rows.get(id);
+  };
+  if (mode === 'YTD'){
+    const months = await DB.getMonthly(dateStr.slice(0, 4));
+    months.forEach(m => {
+      if (onlyStaffId && m.staffId !== onlyStaffId) return;
+      const r = touch(m.staffId, m.staffName, m.department);
+      r.days += n(m.days); addAgg(r.agg, m);
+    });
+  } else {
+    const rg = rangeFor(mode, dateStr);
+    const entries = await DB.getEntries(rg.from, rg.to);
+    entries.forEach(e => {
+      if (onlyStaffId && e.staffId !== onlyStaffId) return;
+      const r = touch(e.staffId, e.staffName, e.department);
+      r.days += 1; addEntry(r.agg, e);
+    });
+  }
+  const list = Array.from(rows.values()).sort((a, b) => a.staffName.localeCompare(b.staffName));
+  const total = list.reduce((g, r) => addAgg(g, r.agg), emptyAgg());
+  const totalDays = list.reduce((s, r) => s + r.days, 0);
+  return { rows: list, total, totalDays, mode, date: dateStr };
+}
+
+function kpiBlock(rep){
+  const g = rep.total, ach = pct(g.sale.ach, g.sale.target), growth = lfl(g.sale.ach, g.sale.ly);
+  const np = npsAvg(g);
+  return '<div class="kpis">' +
+    '<div class="kpi"><div class="k">' + rep.mode + ' sale</div><div class="v">\u20b9' + fmt(g.sale.ach) +
+      '</div><div class="s">Target \u20b9' + fmt(g.sale.target) + '</div></div>' +
+    '<div class="kpi"><div class="k">Achievement</div><div class="v" style="color:' +
+      (ach >= 100 ? 'var(--up)' : 'var(--down)') + '">' + pctTxt(ach) + '</div><div class="s">of target</div></div>' +
+    '<div class="kpi"><div class="k">LFL growth</div><div class="v" style="color:' +
+      (growth >= 0 ? 'var(--up)' : 'var(--down)') + '">' + (growth >= 0 ? '+' : '') + pctTxt(growth) +
+      '</div><div class="s">LY \u20b9' + fmt(g.sale.ly) + '</div></div>' +
+    '<div class="kpi"><div class="k">NPS</div><div class="v">' + np.a.toFixed(1) +
+      '</div><div class="s">Target ' + np.t.toFixed(1) + '</div></div>' +
+    '<div class="kpi"><div class="k">5K + 10K bills</div><div class="v">' + fmt(g.bills.fiveK.a + g.bills.tenK.a) +
+      '</div><div class="s">Target ' + fmt(g.bills.fiveK.t + g.bills.tenK.t) + '</div></div>' +
+    '<div class="kpi"><div class="k">Accessories</div><div class="v">' + fmt(g.acc.a) +
+      '</div><div class="s">' + pctTxt(pct(g.acc.a, g.acc.t)) + ' of target</div></div>' +
+  '</div>';
+}
+
+const REPORT_COLS = ['Staff','Dept','Days','LY \u20b9','Target \u20b9','TY \u20b9','Ach %','LFL %',
+  'Coding','Coding %','Fynd','Fynd %','NPS','1K','2K','3K','5K','10K','Acc','Acc %'];
+
+function reportRowCells(r){
+  const g = r.agg, np = npsAvg(g);
+  const a = pct(g.sale.ach, g.sale.target), l = lfl(g.sale.ach, g.sale.ly);
+  const pair = (o) => fmt(o.a) + ' / ' + fmt(o.t);
+  return [
+    esc(r.staffName), esc(r.department || '—'), r.days,
+    fmt(g.sale.ly), fmt(g.sale.target), fmt(g.sale.ach),
+    '<span class="' + (a >= 100 ? 'g' : 'r') + '">' + pctTxt(a) + '</span>',
+    '<span class="' + (l >= 0 ? 'g' : 'r') + '">' + (l >= 0 ? '+' : '') + pctTxt(l) + '</span>',
+    pair(g.coding), pctTxt(pct(g.coding.a, g.coding.t)),
+    pair(g.fynd),   pctTxt(pct(g.fynd.a, g.fynd.t)),
+    np.a.toFixed(1) + ' / ' + np.t.toFixed(1),
+    pair(g.bills.oneK), pair(g.bills.twoK), pair(g.bills.threeK),
+    pair(g.bills.fiveK), pair(g.bills.tenK),
+    pair(g.acc), pctTxt(pct(g.acc.a, g.acc.t))
+  ];
+}
+function reportTable(rep){
+  if (!rep.rows.length) return '<div class="empty">No entries for this period yet.</div>';
+  const head = '<tr>' + REPORT_COLS.map(c => '<th>' + c + '</th>').join('') + '</tr>';
+  const body = rep.rows.map(r =>
+    '<tr>' + reportRowCells(r).map(c => '<td>' + c + '</td>').join('') + '</tr>').join('');
+  const tot = reportRowCells({ staffName: 'TOTAL', department: '', days: rep.totalDays, agg: rep.total });
+  const foot = '<tr>' + tot.map(c => '<td>' + c + '</td>').join('') + '</tr>';
+  return '<div class="tablewrap"><table><thead>' + head + '</thead><tbody>' + body +
+         '</tbody><tfoot>' + foot + '</tfoot></table></div>' +
+         '<div class="muted" style="margin-top:8px">Counts show achievement / target. Percentages use SUM of achievement \u00f7 SUM of target.</div>';
+}
+
+function stripTags(s){ return String(s).replace(/<[^>]*>/g, ''); }
+function exportCSV(rep, filename){
+  const lines = [REPORT_COLS.join(',')];
+  rep.rows.forEach(r => lines.push(reportRowCells(r).map(c => '"' + stripTags(c).replace(/"/g, '""') + '"').join(',')));
+  const tot = reportRowCells({ staffName: 'TOTAL', department: '', days: rep.totalDays, agg: rep.total });
+  lines.push(tot.map(c => '"' + stripTags(c).replace(/"/g, '""') + '"').join(','));
+  const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  toast('Report downloaded', 'ok');
+}
+let LAST_REPORT = null;
+
+function filterBar(idPrefix, onChange, extra){
+  return '<div class="row">' +
+    '<div><label for="' + idPrefix + 'Mode">Period</label><select id="' + idPrefix + 'Mode" onchange="' + onChange + '">' +
+      ['FTD','WTD','MTD','YTD'].map(m => '<option value="' + m + '">' + m + '</option>').join('') + '</select></div>' +
+    '<div><label for="' + idPrefix + 'Date">As on</label><input id="' + idPrefix + 'Date" type="date" value="' +
+      todayISO() + '" max="' + todayISO() + '" onchange="' + onChange + '"></div>' +
+    (extra || '') + '</div>';
+}
+
+/* ---------- staff: my reports ---------- */
+async function staffReports(){
+  $('view').innerHTML = '<div class="card"><div class="cardhd"><h2>My reports</h2><div class="spacer"></div>' +
+    '<button class="btn ghost sm" onclick="LAST_REPORT&&exportCSV(LAST_REPORT,\'my-report.csv\')">Download CSV</button></div>' +
+    filterBar('sr', 'staffReportRun()') + '</div><div id="srOut"><div class="card muted">Loading…</div></div>';
+  staffReportRun();
+}
+async function staffReportRun(){
+  const mode = $('srMode').value, date = $('srDate').value;
+  $('srOut').innerHTML = '<div class="card muted">Loading ' + mode + '…</div>';
+  try {
+    const rep = await buildReport(mode, date, S.staff.id);
+    LAST_REPORT = rep;
+    $('srOut').innerHTML = kpiBlock(rep) + '<div class="card">' + reportTable(rep) + '</div>' +
+      '<div class="card"><h3>Daily trend</h3><div class="chartbox"><canvas id="srChart"></canvas></div></div>';
+    await drawTrend('srChart', mode, date, S.staff.id);
+  } catch(e){ $('srOut').innerHTML = '<div class="card"><div class="muted">' + esc(e.message) + '</div></div>'; }
+}
+
+async function drawTrend(canvasId, mode, date, staffId){
+  const rg = rangeFor(mode === 'FTD' ? 'WTD' : mode, date);
+  const entries = await DB.getEntries(rg.from, rg.to);
+  const mine = staffId ? entries.filter(e => e.staffId === staffId) : entries;
+  const byDate = {};
+  mine.forEach(e => {
+    byDate[e.date] = byDate[e.date] || { ach: 0, target: 0 };
+    byDate[e.date].ach += n((e.sale||{}).ach);
+    byDate[e.date].target += n((e.sale||{}).target);
+  });
+  const labels = Object.keys(byDate).sort();
+  const el = document.getElementById(canvasId);
+  if (!el) return;
+  if (!labels.length){
+    el.parentElement.innerHTML = '<div class="empty">No daily data to plot yet.</div>';
+    return;
+  }
+  S.charts.push(new Chart(el, {
+    type: 'line',
+    data: { labels: labels.map(d => d.slice(8) + '/' + d.slice(5, 7)),
+      datasets: [
+        { label: 'Achievement', data: labels.map(d => byDate[d].ach), borderColor: '#1d4f9e',
+          backgroundColor: 'rgba(29,79,158,.12)', tension: .3, fill: true },
+        { label: 'Target', data: labels.map(d => byDate[d].target), borderColor: '#b3261e',
+          borderDash: [5, 4], tension: .3 }
+      ] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+  }));
+}
+
+/* =========================================================================
+   12. STAFF — DMS REVIEW / Q&A / INITIATIVE / PASSWORD
+   ========================================================================= */
+async function staffDMS(){
+  const week = isoWeek(todayISO());
+  $('view').innerHTML = '<div class="card"><div class="muted">Loading review…</div></div>';
+  try {
+    const cur = await DB.getDMS(S.staff.id, week);
+    const hist = await DB.listDMSForStaff(S.staff.id);
+    $('view').innerHTML =
+      '<div class="card">' +
+        '<div class="cardhd"><h2>Weekly DMS review</h2><div class="spacer"></div><div class="pill up">' + week + '</div></div>' +
+        '<label for="dmsApp">Appreciation</label><textarea id="dmsApp" placeholder="What went well this week">' + esc((cur||{}).appreciation) + '</textarea>' +
+        '<div style="height:10px"></div>' +
+        '<label for="dmsImp">Areas of improvement</label><textarea id="dmsImp" placeholder="Where the numbers slipped">' + esc((cur||{}).improvement) + '</textarea>' +
+        '<div style="height:10px"></div>' +
+        '<label for="dmsWay">Way forward</label><textarea id="dmsWay" placeholder="Actions for next week">' + esc((cur||{}).wayForward) + '</textarea>' +
+        '<div style="height:12px"></div><button class="btn" onclick="saveMyDMS()">Save review</button>' +
+      '</div>' +
+      '<div class="card"><h3>Past weeks</h3><div id="dmsHist">' + dmsHistoryHTML(hist.filter(d => d.week !== week)) + '</div></div>';
+  } catch(e){ fail(e); }
+}
+function dmsHistoryHTML(list){
+  if (!list.length) return '<div class="empty">Nothing here yet. Reviews you save will show up week by week.</div>';
+  return list.map(d =>
+    '<div class="item"><div class="hd"><span class="nm">' + esc(d.week) + '</span>' +
+      (d.byAdmin ? '<span class="pill up">Admin</span>' : '') + '</div>' +
+      (d.appreciation ? '<div class="qbox"><b>Appreciation</b><br>' + esc(d.appreciation) + '</div>' : '') +
+      (d.improvement  ? '<div class="qbox"><b>Improvement</b><br>' + esc(d.improvement) + '</div>' : '') +
+      (d.wayForward   ? '<div class="qbox"><b>Way forward</b><br>' + esc(d.wayForward) + '</div>' : '') +
+    '</div>').join('');
+}
+async function saveMyDMS(){
+  busy('Saving…');
+  try {
+    await DB.saveDMS({ staffId: S.staff.id, staffName: S.staff.name, week: isoWeek(todayISO()),
+      appreciation: $('dmsApp').value.trim(), improvement: $('dmsImp').value.trim(),
+      wayForward: $('dmsWay').value.trim(), byAdmin: false });
+    toast('Review saved', 'ok');
+  } catch(e){ toast(e.message, 'err'); }
+  finally { idle(); }
+}
+
+/* ---------- Ask & learn ---------- */
+async function staffQA(){
+  $('view').innerHTML = '<div class="card"><div class="muted">Loading questions…</div></div>';
+  try {
+    const bank = await DB.getQuestionBank();
+    const mine = await DB.listQA(S.staff.id);
+    $('view').innerHTML =
+      '<div class="card"><h2>Ask a question</h2>' +
+        '<label for="qPick">Pick a question</label>' +
+        '<select id="qPick"><option value="">Choose from the list…</option>' +
+          bank.map(q => '<option value="' + esc(q) + '">' + esc(q) + '</option>').join('') +
+        '</select>' +
+        '<div style="height:10px"></div>' +
+        '<label for="qOwn">Or write your own</label>' +
+        '<textarea id="qOwn" placeholder="Type your question for the admin"></textarea>' +
+        '<div style="height:12px"></div><button class="btn" onclick="sendQuestion()">Send to admin</button>' +
+      '</div>' +
+      '<div class="card"><h3>My questions</h3>' + qaListHTML(mine, false) + '</div>';
+  } catch(e){ fail(e); }
+}
+function qaListHTML(list, isAdmin){
+  if (!list.length) return '<div class="empty">No questions yet.</div>';
+  return list.map(q =>
+    '<div class="item"><div class="hd">' +
+      '<span class="nm">' + esc(isAdmin ? q.staffName : q.question) + '</span>' +
+      '<span class="pill ' + (q.status === 'answered' ? 'up' : 'warnp') + '">' + esc(q.status) + '</span>' +
+      '<div class="spacer"></div><span class="dt">' + esc(String(q.askedAt).slice(0, 10)) + '</span></div>' +
+      (isAdmin ? '<div class="bd">' + esc(q.question) + '</div>' : '') +
+      (q.answer ? '<div class="qbox"><b>Answer</b><br>' + esc(q.answer) + '</div>' : '') +
+      (isAdmin ? '<div style="margin-top:8px;display:flex;gap:8px">' +
+          '<button class="btn ghost sm" onclick="answerPrompt(\'' + q.id + '\')">' +
+            (q.status === 'answered' ? 'Edit answer' : 'Answer') + '</button>' +
+          '<button class="btn danger sm" onclick="removeQuestion(\'' + q.id + '\')">Delete</button></div>' : '') +
+    '</div>').join('');
+}
+async function sendQuestion(){
+  const q = ($('qOwn').value.trim() || $('qPick').value).trim();
+  if (!q) return toast('Pick a question or write one.', 'err');
+  busy('Sending…');
+  try {
+    await DB.askQuestion({ staffId: S.staff.id, staffName: S.staff.name, question: q });
+    toast('Question sent to admin', 'ok');
+    staffQA();
+  } catch(e){ toast(e.message, 'err'); }
+  finally { idle(); }
+}
+
+/* ---------- My initiative ---------- */
+async function staffInitiative(){
+  const week = isoWeek(todayISO());
+  $('view').innerHTML = '<div class="card"><div class="muted">Loading initiatives…</div></div>';
+  try {
+    const opts = await DB.getInitiatives();
+    const mine = await DB.listSelectionsForStaff(S.staff.id);
+    const cur = mine.find(m => m.week === week);
+    $('view').innerHTML =
+      '<div class="card"><div class="cardhd"><h2>This week\u2019s initiative</h2><div class="spacer"></div>' +
+        '<div class="pill up">' + week + '</div></div>' +
+        (opts.length
+          ? '<label for="initPick">Choose one focus for the week</label><select id="initPick">' +
+              opts.map(o => '<option value="' + esc(o) + '"' + (cur && cur.initiative === o ? ' selected' : '') + '>' + esc(o) + '</option>').join('') +
+            '</select><div style="height:12px"></div><button class="btn" onclick="pickInitiative()">' +
+            (cur ? 'Change my initiative' : 'Lock in my initiative') + '</button>'
+          : '<div class="empty">The admin has not added any initiatives yet.</div>') +
+        (cur ? '<div class="qbox" style="margin-top:12px"><b>Currently chosen</b><br>' + esc(cur.initiative) + '</div>' : '') +
+      '</div>' +
+      '<div class="card"><h3>My past weeks</h3>' +
+        (mine.length
+          ? mine.map(m => '<div class="item"><div class="hd"><span class="nm">' + esc(m.week) +
+              '</span></div><div class="bd">' + esc(m.initiative) + '</div></div>').join('')
+          : '<div class="empty">No initiatives chosen yet.</div>') +
+      '</div>';
+  } catch(e){ fail(e); }
+}
+async function pickInitiative(){
+  busy('Saving…');
+  try {
+    await DB.chooseInitiative({ staffId: S.staff.id, staffName: S.staff.name,
+      week: isoWeek(todayISO()), initiative: $('initPick').value });
+    toast('Initiative saved', 'ok');
+    staffInitiative();
+  } catch(e){ toast(e.message, 'err'); }
+  finally { idle(); }
+}
+
+/* ---------- Password ---------- */
+function staffPassword(){
+  $('view').innerHTML =
+    '<div class="card"><h2>Change password</h2>' +
+      '<label for="pwOld">Current password</label><input id="pwOld" type="password">' +
+      '<div style="height:10px"></div>' +
+      '<label for="pwNew">New password</label><input id="pwNew" type="password">' +
+      '<div style="height:10px"></div>' +
+      '<label for="pwNew2">Confirm new password</label><input id="pwNew2" type="password">' +
+      '<div style="height:12px"></div><button class="btn" onclick="changePw()">Update password</button>' +
+      '<div class="muted" style="margin-top:10px">Forgotten it? The admin can reset you back to ' + DEFAULT_STAFF_PW + '.</div>' +
+    '</div>';
+}
+async function changePw(){
+  const o = $('pwOld').value, a = $('pwNew').value, b = $('pwNew2').value;
+  if (hashPw(o) !== S.staff.pwHash) return toast('Current password is wrong.', 'err');
+  if (a.length < 4) return toast('Use at least 4 characters.', 'err');
+  if (a !== b) return toast('The two new passwords do not match.', 'err');
+  busy('Updating…');
+  try {
+    await DB.setStaffPw(S.staff.id, a, false);
+    S.staff.pwHash = hashPw(a); S.staff.isDefaultPw = false;
+    toast('Password updated', 'ok');
+    staffPassword();
+  } catch(e){ toast(e.message, 'err'); }
+  finally { idle(); }
+}
+
+/* =========================================================================
+   13. ADMIN — DASHBOARD
+   ========================================================================= */
+const PALETTE = ['#14356b','#1d4f9e','#0a7d46','#b3261e','#8a5a00','#5b3fa8','#0f7d8a','#c2185b','#3f6f2b','#7a4b1e'];
+
+async function adminDash(){
+  $('view').innerHTML = '<div class="card"><h2>Dashboard</h2>' + filterBar('ad', 'adminDashRun()') + '</div>' +
+    '<div id="adOut"><div class="card muted">Loading…</div></div>';
+  adminDashRun();
+}
+async function adminDashRun(){
+  const mode = $('adMode').value, date = $('adDate').value;
+  killCharts();
+  $('adOut').innerHTML = '<div class="card muted">Loading ' + mode + '…</div>';
+  try {
+    const rep = await buildReport(mode, date, null);
+    LAST_REPORT = rep;
+    $('adOut').innerHTML = kpiBlock(rep) +
+      '<div class="card"><h3>Achievement % by staff</h3><div class="chartbox"><canvas id="chBar"></canvas></div></div>' +
+      '<div class="grid g2">' +
+        '<div class="card"><h3>Sale contribution</h3><div class="chartbox"><canvas id="chPie"></canvas></div></div>' +
+        '<div class="card"><h3>Store achievement</h3><div class="chartbox"><canvas id="chGauge"></canvas></div></div>' +
+      '</div>' +
+      '<div class="card"><h3>Daily trend</h3><div class="chartbox"><canvas id="chLine"></canvas></div></div>' +
+      '<div class="card"><h3>Action points this week</h3><div id="actionPts" class="muted">Loading…</div></div>';
+
+    if (rep.rows.length){
+      const labels = rep.rows.map(r => r.staffName.split(' ')[0]);
+      const achs   = rep.rows.map(r => +pct(r.agg.sale.ach, r.agg.sale.target).toFixed(1));
+      S.charts.push(new Chart($('chBar'), {
+        type: 'bar',
+        data: { labels, datasets: [{ label: 'Achievement %', data: achs,
+          backgroundColor: achs.map(v => v >= 100 ? '#0a7d46' : '#b3261e') }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, title: { display: true, text: '%' } } } }
+      }));
+      S.charts.push(new Chart($('chPie'), {
+        type: 'pie',
+        data: { labels, datasets: [{ data: rep.rows.map(r => r.agg.sale.ach),
+          backgroundColor: labels.map((_, i) => PALETTE[i % PALETTE.length]) }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+      }));
+      const storeAch = Math.max(0, +pct(rep.total.sale.ach, rep.total.sale.target).toFixed(1));
+      S.charts.push(new Chart($('chGauge'), {
+        type: 'doughnut',
+        data: { labels: ['Achieved', 'Gap'],
+          datasets: [{ data: [Math.min(storeAch, 100), Math.max(0, 100 - storeAch)],
+            backgroundColor: [storeAch >= 100 ? '#0a7d46' : '#1d4f9e', '#e4e9f1'], circumference: 180, rotation: 270 }] },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '70%',
+          plugins: { legend: { display: false },
+            tooltip: { enabled: false },
+            title: { display: true, text: storeAch.toFixed(1) + '% of target', font: { size: 20 }, color: '#14356b' } } }
+      }));
+      await drawTrend('chLine', mode, date, null);
+    } else {
+      $('adOut').innerHTML = kpiBlock(rep) + '<div class="card"><div class="empty">No entries for this period yet.</div></div>';
+      return;
+    }
+    const week = isoWeek(date);
+    const dms = await DB.listDMS(week);
+    $('actionPts').innerHTML = dms.length
+      ? dms.map(d => '<div class="item"><div class="hd"><span class="nm">' + esc(d.staffName) + '</span>' +
+          '<div class="spacer"></div><span class="dt">' + esc(week) + '</span></div>' +
+          '<div class="bd">' + esc(d.wayForward || 'No way forward recorded.') + '</div></div>').join('')
+      : '<div class="empty">No DMS reviews recorded for ' + esc(week) + '.</div>';
+  } catch(e){ $('adOut').innerHTML = '<div class="card"><div class="muted">' + esc(e.message) + '</div></div>'; }
+}
+
+/* =========================================================================
+   14. ADMIN — REPORTS & RANKING
+   ========================================================================= */
+async function adminReports(){
+  if (!S.staffList.length) S.staffList = await DB.listStaff();
+  const extra = '<div><label for="arStaff">Staff</label><select id="arStaff" onchange="adminReportRun()">' +
+    '<option value="">All staff</option>' +
+    S.staffList.map(s => '<option value="' + s.id + '">' + esc(s.name) + '</option>').join('') + '</select></div>';
+  $('view').innerHTML = '<div class="card"><div class="cardhd"><h2>Reports</h2><div class="spacer"></div>' +
+    '<button class="btn ghost sm" onclick="LAST_REPORT&&exportCSV(LAST_REPORT,\'mission-mahajeet-report.csv\')">Download CSV</button></div>' +
+    filterBar('ar', 'adminReportRun()', extra) +
+    '<div style="margin-top:10px"><label for="arSearch">Search staff</label>' +
+    '<input id="arSearch" placeholder="Type a name" oninput="adminReportFilter()"></div></div>' +
+    '<div id="arOut"><div class="card muted">Loading…</div></div>';
+  adminReportRun();
+}
+async function adminReportRun(){
+  const mode = $('arMode').value, date = $('arDate').value, staffId = $('arStaff').value || null;
+  $('arOut').innerHTML = '<div class="card muted">Loading ' + mode + '…</div>';
+  try {
+    const rep = await buildReport(mode, date, staffId);
+    LAST_REPORT = rep;
+    $('arOut').innerHTML = kpiBlock(rep) + '<div class="card" id="arTable">' + reportTable(rep) + '</div>';
+    adminReportFilter();
+  } catch(e){ $('arOut').innerHTML = '<div class="card"><div class="muted">' + esc(e.message) + '</div></div>'; }
+}
+function adminReportFilter(){
+  const q = ($('arSearch') ? $('arSearch').value : '').toLowerCase();
+  document.querySelectorAll('#arTable tbody tr').forEach(tr => {
+    const name = tr.firstChild.textContent.toLowerCase();
+    tr.style.display = (!q || name.indexOf(q) >= 0) ? '' : 'none';
+  });
+}
+
+async function adminRanking(){
+  const extra = '<div><label for="rkSort">Sort by</label><select id="rkSort" onchange="adminRankingRun()">' +
+    '<option value="ach">Achievement %</option><option value="lfl">LFL growth %</option>' +
+    '<option value="sale">Sale value</option><option value="acc">Accessories %</option>' +
+    '<option value="nps">NPS score</option></select></div>';
+  $('view').innerHTML = '<div class="card"><h2>Staff ranking</h2>' +
+    filterBar('rk', 'adminRankingRun()', extra) + '</div><div id="rkOut"><div class="card muted">Loading…</div></div>';
+  adminRankingRun();
+}
+async function adminRankingRun(){
+  const mode = $('rkMode').value, date = $('rkDate').value, sort = $('rkSort').value;
+  $('rkOut').innerHTML = '<div class="card muted">Loading…</div>';
+  try {
+    const rep = await buildReport(mode, date, null);
+    const score = r => {
+      const g = r.agg;
+      if (sort === 'lfl')  return lfl(g.sale.ach, g.sale.ly);
+      if (sort === 'sale') return g.sale.ach;
+      if (sort === 'acc')  return pct(g.acc.a, g.acc.t);
+      if (sort === 'nps')  return npsAvg(g).a;
+      return pct(g.sale.ach, g.sale.target);
+    };
+    const rows = rep.rows.slice().sort((a, b) => score(b) - score(a));
+    if (!rows.length) { $('rkOut').innerHTML = '<div class="card"><div class="empty">No entries for this period yet.</div></div>'; return; }
+    const body = rows.map((r, i) => {
+      const g = r.agg, a = pct(g.sale.ach, g.sale.target), l = lfl(g.sale.ach, g.sale.ly);
+      return '<tr><td>' + (i + 1) + '. ' + esc(r.staffName) + '</td><td>' + esc(r.department || '—') + '</td>' +
+        '<td>' + fmt(g.sale.ach) + '</td><td>' + fmt(g.sale.target) + '</td>' +
+        '<td class="' + (a >= 100 ? 'g' : 'r') + '">' + pctTxt(a) + '</td>' +
+        '<td class="' + (l >= 0 ? 'g' : 'r') + '">' + (l >= 0 ? '+' : '') + pctTxt(l) + '</td>' +
+        '<td>' + pctTxt(pct(g.acc.a, g.acc.t)) + '</td><td>' + npsAvg(g).a.toFixed(1) + '</td>' +
+        '<td>' + fmt(g.bills.fiveK.a + g.bills.tenK.a) + '</td></tr>';
+    }).join('');
+    $('rkOut').innerHTML = '<div class="card"><div class="tablewrap"><table><thead><tr>' +
+      ['Rank & staff','Dept','TY \u20b9','Target \u20b9','Ach %','LFL %','Acc %','NPS','5K+10K']
+        .map(h => '<th>' + h + '</th>').join('') +
+      '</tr></thead><tbody>' + body + '</tbody></table></div>' +
+      '<div class="muted" style="margin-top:8px">Green is growth or target met, red is a shortfall.</div></div>';
+  } catch(e){ $('rkOut').innerHTML = '<div class="card"><div class="muted">' + esc(e.message) + '</div></div>'; }
+}
+
+/* =========================================================================
+   15. ADMIN — COMPLIANCE
+   ========================================================================= */
+async function adminCompliance(){
+  $('view').innerHTML = '<div class="card"><h2>Who has not filled</h2>' +
+    '<div class="row"><div><label for="cpFrom">From</label><input id="cpFrom" type="date" value="' +
+      weekStart(todayISO()) + '" onchange="adminComplianceRun()"></div>' +
+    '<div><label for="cpTo">To</label><input id="cpTo" type="date" value="' + todayISO() +
+      '" max="' + todayISO() + '" onchange="adminComplianceRun()"></div></div></div>' +
+    '<div id="cpOut"><div class="card muted">Loading…</div></div>';
+  adminComplianceRun();
+}
+async function adminComplianceRun(){
+  const from = $('cpFrom').value, to = $('cpTo').value;
+  $('cpOut').innerHTML = '<div class="card muted">Checking…</div>';
+  try {
+    S.staffList = await DB.listStaff();
+    const entries = await DB.getEntries(from, to);
+    const filled = new Set(entries.map(e => e.staffId + '|' + e.date));
+    const days = [];
+    for (let d = new Date(from + 'T00:00:00'); d <= new Date(to + 'T00:00:00'); d.setDate(d.getDate() + 1))
+      days.push(d.toISOString().slice(0, 10));
+    const rows = S.staffList.map(s => {
+      const missing = days.filter(d => !filled.has(s.id + '|' + d));
+      return { s, missing };
+    });
+    const totalMissing = rows.reduce((a, r) => a + r.missing.length, 0);
+    $('cpOut').innerHTML =
+      '<div class="kpis"><div class="kpi"><div class="k">Days checked</div><div class="v">' + days.length + '</div></div>' +
+      '<div class="kpi"><div class="k">Entries expected</div><div class="v">' + (days.length * S.staffList.length) + '</div></div>' +
+      '<div class="kpi"><div class="k">Missing</div><div class="v" style="color:' +
+        (totalMissing ? 'var(--down)' : 'var(--up)') + '">' + totalMissing + '</div></div></div>' +
+      '<div class="card">' + (rows.every(r => !r.missing.length)
+        ? '<div class="empty">Every staff member has filled every day in this range.</div>'
+        : rows.filter(r => r.missing.length).map(r =>
+            '<div class="item"><div class="hd"><span class="nm">' + esc(r.s.name) + '</span>' +
+            '<span class="pill down">' + r.missing.length + ' missing</span></div>' +
+            '<div class="bd muted">' + r.missing.map(prettyDate).join(' · ') + '</div>' +
+            '<div style="margin-top:8px"><button class="btn ghost sm" onclick="reminderText(\'' +
+              jsq(r.s.name) + '\',' + r.missing.length + ')">Copy reminder</button></div></div>').join('')) +
+      '</div>';
+  } catch(e){ $('cpOut').innerHTML = '<div class="card"><div class="muted">' + esc(e.message) + '</div></div>'; }
+}
+function reminderText(name, count){
+  const msg = name + ', your Mission Mahajeet daily entry is pending for ' + count +
+    ' day(s). Please fill it today so your numbers reflect in the store report.';
+  if (navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(msg).then(() => toast('Reminder copied', 'ok'), () => toast(msg));
+  else toast(msg);
+}
+
+/* =========================================================================
+   16. ADMIN — DMS / Q&A / INITIATIVES
+   ========================================================================= */
+async function adminDMS(){
+  if (!S.staffList.length) S.staffList = await DB.listStaff();
+  $('view').innerHTML = '<div class="card"><h2>DMS review</h2>' +
+    '<div class="row"><div><label for="adStaffSel">Staff</label><select id="adStaffSel" onchange="adminDMSLoad()">' +
+      S.staffList.map(s => '<option value="' + s.id + '">' + esc(s.name) + '</option>').join('') + '</select></div>' +
+    '<div><label for="adWeek">Week</label><input id="adWeek" type="week" value="' +
+      isoWeek(todayISO()) + '" onchange="adminDMSLoad()"></div></div>' +
+    '<div id="adDmsForm" style="margin-top:12px" class="muted">Loading…</div></div>' +
+    '<div class="card"><h3>All reviews this week</h3><div id="adDmsAll" class="muted">Loading…</div></div>';
+  adminDMSLoad();
+}
+async function adminDMSLoad(){
+  const staffId = $('adStaffSel').value, week = $('adWeek').value || isoWeek(todayISO());
+  const st = S.staffList.find(s => s.id === staffId) || {};
+  try {
+    const cur = await DB.getDMS(staffId, week) || {};
+    $('adDmsForm').className = '';
+    $('adDmsForm').innerHTML =
+      '<label for="aApp">Appreciation</label><textarea id="aApp">' + esc(cur.appreciation) + '</textarea>' +
+      '<div style="height:10px"></div><label for="aImp">Areas of improvement</label><textarea id="aImp">' + esc(cur.improvement) + '</textarea>' +
+      '<div style="height:10px"></div><label for="aWay">Way forward</label><textarea id="aWay">' + esc(cur.wayForward) + '</textarea>' +
+      '<div style="height:12px"></div><button class="btn" onclick="adminDMSSave(\'' + staffId + '\',\'' +
+        jsq(st.name) + '\',\'' + week + '\')">Save review for ' + esc(st.name) + '</button>';
+    const all = await DB.listDMS(week);
+    $('adDmsAll').className = '';
+    $('adDmsAll').innerHTML = dmsHistoryHTML(all.map(d => Object.assign({}, d, { week: d.staffName + ' · ' + d.week })));
+  } catch(e){ $('adDmsForm').innerHTML = '<div class="muted">' + esc(e.message) + '</div>'; }
+}
+async function adminDMSSave(staffId, staffName, week){
+  busy('Saving…');
+  try {
+    await DB.saveDMS({ staffId, staffName, week, appreciation: $('aApp').value.trim(),
+      improvement: $('aImp').value.trim(), wayForward: $('aWay').value.trim(), byAdmin: true });
+    toast('Review saved for ' + staffName, 'ok');
+    adminDMSLoad();
+  } catch(e){ toast(e.message, 'err'); }
+  finally { idle(); }
+}
+
+async function adminQA(){
+  $('view').innerHTML = '<div class="card"><div class="cardhd"><h2>Questions from staff</h2><div class="spacer"></div>' +
+    '<select id="qaFilter" style="width:auto" onchange="adminQALoad()">' +
+      '<option value="all">All</option><option value="pending">Pending</option><option value="answered">Answered</option>' +
+    '</select></div><div id="qaOut" class="muted">Loading…</div></div>' +
+    '<div class="card"><h3>Question list shown to staff</h3>' +
+      '<div class="muted" style="margin-bottom:8px">One question per line. Staff pick from this list.</div>' +
+      '<textarea id="qBank" style="min-height:180px">Loading…</textarea>' +
+      '<div style="height:10px"></div><button class="btn ghost" onclick="saveBank()">Save question list</button></div>';
+  adminQALoad();
+  try { $('qBank').value = (await DB.getQuestionBank()).join('\n'); } catch(e){ $('qBank').value = ''; }
+}
+async function adminQALoad(){
+  try {
+    const f = $('qaFilter').value;
+    let list = await DB.listQA(null);
+    if (f !== 'all') list = list.filter(q => q.status === f);
+    $('qaOut').className = '';
+    $('qaOut').innerHTML = qaListHTML(list, true);
+  } catch(e){ $('qaOut').innerHTML = '<div class="muted">' + esc(e.message) + '</div>'; }
+}
+function answerPrompt(id){
+  const host = $('modalHost');
+  host.className = '';
+  host.style.cssText = 'position:fixed;inset:0;background:rgba(15,27,45,.55);z-index:95;display:flex;align-items:center;justify-content:center;padding:18px';
+  host.innerHTML = '<div class="modal"><h3>Answer this question</h3>' +
+    '<textarea id="ansTxt" style="min-height:120px" placeholder="Write your answer for the staff member"></textarea>' +
+    '<div class="acts"><button class="btn ghost" onclick="closeModal()">Cancel</button>' +
+    '<button class="btn" id="ansOk">Send answer</button></div></div>';
+  $('ansOk').onclick = async () => {
+    const t = $('ansTxt').value.trim();
+    if (!t) return toast('Write an answer first.', 'err');
+    closeModal(); busy('Sending…');
+    try { await DB.answerQuestion(id, t); toast('Answer sent', 'ok'); adminQALoad(); }
+    catch(e){ toast(e.message, 'err'); }
+    finally { idle(); }
+  };
+}
+function removeQuestion(id){
+  confirmBox('Delete question', 'This removes the question and its answer for good.', 'Delete', async () => {
+    busy('Deleting…');
+    try { await DB.deleteQuestion(id); toast('Question deleted', 'ok'); adminQALoad(); }
+    catch(e){ toast(e.message, 'err'); }
+    finally { idle(); }
+  });
+}
+async function saveBank(){
+  const list = $('qBank').value.split('\n').map(s => s.trim()).filter(Boolean);
+  busy('Saving…');
+  try { await DB.setQuestionBank(list); toast('Question list saved', 'ok'); }
+  catch(e){ toast(e.message, 'err'); }
+  finally { idle(); }
+}
+
+async function adminInitiatives(){
+  $('view').innerHTML = '<div class="card"><h2>Weekly initiatives</h2>' +
+    '<div class="muted" style="margin-bottom:8px">One initiative per line. Staff choose one each week.</div>' +
+    '<textarea id="initBank" style="min-height:170px">Loading…</textarea>' +
+    '<div style="height:10px"></div><button class="btn ghost" onclick="saveInitBank()">Save initiative list</button></div>' +
+    '<div class="card"><div class="cardhd"><h3>Who chose what</h3><div class="spacer"></div>' +
+      '<input id="initWeek" type="week" style="width:auto" value="' + isoWeek(todayISO()) +
+      '" onchange="loadSelections()"></div><div id="initOut" class="muted">Loading…</div>' +
+      '<div class="chartbox" style="margin-top:12px"><canvas id="chInit"></canvas></div></div>';
+  try { $('initBank').value = (await DB.getInitiatives()).join('\n'); } catch(e){ $('initBank').value = ''; }
+  loadSelections();
+}
+async function saveInitBank(){
+  const opts = $('initBank').value.split('\n').map(s => s.trim()).filter(Boolean);
+  busy('Saving…');
+  try { await DB.setInitiatives(opts); toast('Initiative list saved', 'ok'); }
+  catch(e){ toast(e.message, 'err'); }
+  finally { idle(); }
+}
+async function loadSelections(){
+  const week = $('initWeek').value || isoWeek(todayISO());
+  killCharts();
+  try {
+    const sel = await DB.listSelections(week);
+    if (!S.staffList.length) S.staffList = await DB.listStaff();
+    const chosen = new Set(sel.map(s => s.staffId));
+    const pending = S.staffList.filter(s => !chosen.has(s.id));
+    $('initOut').className = '';
+    $('initOut').innerHTML =
+      (sel.length ? sel.map(s => '<div class="item"><div class="hd"><span class="nm">' + esc(s.staffName) +
+        '</span><div class="spacer"></div><span class="dt">' + esc(week) + '</span></div>' +
+        '<div class="bd">' + esc(s.initiative) + '</div></div>').join('')
+        : '<div class="empty">Nobody has chosen an initiative for ' + esc(week) + ' yet.</div>') +
+      (pending.length ? '<div class="qbox"><b>Not chosen yet</b><br>' +
+        esc(pending.map(p => p.name).join(', ')) + '</div>' : '');
+    const counts = {};
+    sel.forEach(s => counts[s.initiative] = (counts[s.initiative] || 0) + 1);
+    const labels = Object.keys(counts);
+    if (labels.length) S.charts.push(new Chart($('chInit'), {
+      type: 'bar',
+      data: { labels: labels.map(l => l.length > 26 ? l.slice(0, 24) + '…' : l),
+        datasets: [{ label: 'Staff', data: labels.map(l => counts[l]), backgroundColor: '#1d4f9e' }] },
+      options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+    }));
+  } catch(e){ $('initOut').innerHTML = '<div class="muted">' + esc(e.message) + '</div>'; }
+}
+
+/* =========================================================================
+   17. ADMIN — STAFF & SETTINGS
+   ========================================================================= */
+async function adminStaff(){
+  $('view').innerHTML = '<div class="card"><h2>Add staff</h2>' +
+    '<div class="row"><div><label for="nsName">Name</label><input id="nsName" placeholder="Full name"></div>' +
+    '<div><label for="nsDept">Department</label><select id="nsDept"><option>TY</option><option>LY</option></select></div>' +
+    '<div style="flex:0 0 auto"><button class="btn" onclick="addStaffNow()">Add</button></div></div>' +
+    '<div class="muted" style="margin-top:8px">New staff start on password ' + DEFAULT_STAFF_PW + '.</div></div>' +
+    '<div class="card"><h3>Staff list</h3><div id="stOut" class="muted">Loading…</div></div>';
+  loadStaffList();
+}
+async function loadStaffList(){
+  try {
+    S.staffList = await DB.listStaff();
+    $('stOut').className = '';
+    $('stOut').innerHTML = S.staffList.length
+      ? S.staffList.map(s => '<div class="item"><div class="hd"><span class="nm">' + esc(s.name) + '</span>' +
+          '<span class="pill ' + (s.isDefaultPw ? 'warnp' : 'up') + '">' +
+            (s.isDefaultPw ? 'default password' : 'own password') + '</span>' +
+          '<div class="spacer"></div><span class="dt">' + esc(s.department) + '</span></div>' +
+          '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">' +
+            '<button class="btn ghost sm" onclick="resetPw(\'' + s.id + '\',\'' + jsq(s.name) + '\')">Reset password</button>' +
+            '<button class="btn ghost sm" onclick="flipDept(\'' + s.id + '\',\'' + s.department + '\')">Switch to ' +
+              (s.department === 'TY' ? 'LY' : 'TY') + '</button>' +
+            '<button class="btn danger sm" onclick="dropStaff(\'' + s.id + '\',\'' + jsq(s.name) + '\')">Remove</button>' +
+          '</div></div>').join('')
+      : '<div class="empty">No staff yet. Add the first one above.</div>';
+  } catch(e){ $('stOut').innerHTML = '<div class="muted">' + esc(e.message) + '</div>'; }
+}
+async function addStaffNow(){
+  const name = $('nsName').value.trim();
+  if (!name) return toast('Enter a name.', 'err');
+  busy('Adding…');
+  try { await DB.addStaff(name, $('nsDept').value); $('nsName').value = '';
+        toast(name + ' added', 'ok'); loadStaffList(); }
+  catch(e){ toast(e.message, 'err'); }
+  finally { idle(); }
+}
+function resetPw(id, name){
+  confirmBox('Reset password', name + ' will go back to ' + DEFAULT_STAFF_PW + '.', 'Reset', async () => {
+    busy('Resetting…');
+    try { await DB.setStaffPw(id, DEFAULT_STAFF_PW, true); toast('Password reset', 'ok'); loadStaffList(); }
+    catch(e){ toast(e.message, 'err'); }
+    finally { idle(); }
+  });
+}
+async function flipDept(id, dept){
+  busy('Updating…');
+  try { await DB.updateStaff(id, { department: dept === 'TY' ? 'LY' : 'TY' }); loadStaffList(); }
+  catch(e){ toast(e.message, 'err'); }
+  finally { idle(); }
+}
+function dropStaff(id, name){
+  confirmBox('Remove ' + name, 'Their daily entries stay in the reports, but they can no longer sign in.', 'Remove', async () => {
+    busy('Removing…');
+    try { await DB.removeStaff(id); toast(name + ' removed', 'ok'); loadStaffList(); }
+    catch(e){ toast(e.message, 'err'); }
+    finally { idle(); }
+  });
+}
+
+async function adminSettings(){
+  const s = await DB.getSettings();
+  $('view').innerHTML =
+    '<div class="card"><h2>Admin password</h2>' +
+      '<label for="apOld">Current password</label><input id="apOld" type="password">' +
+      '<div style="height:10px"></div><label for="apNew">New password</label><input id="apNew" type="password">' +
+      '<div style="height:12px"></div><button class="btn" onclick="changeAdminPw()">Update admin password</button></div>' +
+    '<div class="card"><h3>Store</h3><div class="muted">' + esc(s.store || STORE_NAME) +
+      '</div><div class="muted" style="margin-top:6px">Admin ID: <code>' + esc(s.adminId || DEFAULT_ADMIN_ID) + '</code></div></div>' +
+    '<div class="card"><h3>Rebuild yearly totals</h3>' +
+      '<div class="muted">Use this if a report looks out of step with the daily entries.</div>' +
+      '<div style="height:10px"></div><button class="btn ghost" onclick="rebuildAll()">Rebuild this month for all staff</button></div>';
+}
+async function changeAdminPw(){
+  const s = await DB.getSettings();
+  if (hashPw($('apOld').value) !== s.pwAdmin) return toast('Current password is wrong.', 'err');
+  const nw = $('apNew').value;
+  if (nw.length < 6) return toast('Use at least 6 characters.', 'err');
+  busy('Updating…');
+  try { await DB.setSettings({ pwAdmin: hashPw(nw) }); toast('Admin password updated', 'ok'); adminSettings(); }
+  catch(e){ toast(e.message, 'err'); }
+  finally { idle(); }
+}
+async function rebuildAll(){
+  busy('Rebuilding…');
+  try {
+    const ym = ymOf(todayISO());
+    const list = await DB.listStaff();
+    for (const s of list) await DB.rebuildMonthly(s.id, s.name, s.department, ym);
+    toast('Totals rebuilt for ' + ym, 'ok');
+  } catch(e){ toast(e.message, 'err'); }
+  finally { idle(); }
+}
+
+/* =========================================================================
+   18. BOOT
+   ========================================================================= */
+function setupScreen(){
+  document.body.innerHTML = '<div class="setup"><h1>One step before this runs</h1>' +
+    '<p class="muted">Open this file and paste your Firebase web config into the <code>FIREBASE_CONFIG</code> block near the top of the script.</p>' +
+    '<pre>const FIREBASE_CONFIG = {\n  apiKey: "…",\n  authDomain: "your-project.firebaseapp.com",\n  projectId: "your-project",\n  storageBucket: "your-project.appspot.com",\n  messagingSenderId: "…",\n  appId: "…"\n};</pre>' +
+    '<p class="muted">Firebase console \u2192 Project settings \u2192 Your apps \u2192 Web app \u2192 Config. ' +
+    'Anonymous sign-in must be switched on under Authentication \u2192 Sign-in method.</p></div>';
+}
+
+(async function boot(){
+  busy('Connecting…');
+  try {
+    await DB.init();
+    S.settings = await DB.getSettings();
+    S.staffList = await DB.listStaff();
+    $('loginName').innerHTML = '<option value="">Choose your name…</option>' +
+      S.staffList.map(s => '<option value="' + s.id + '">' + esc(s.name) + '</option>').join('');
+    if (!S.staffList.length) $('loginName').innerHTML = '<option value="">No staff added yet — sign in as Admin</option>';
+  } catch(e){
+    if (e.message === 'NO_CONFIG') { idle(); return setupScreen(); }
+    $('loginMsg').textContent = e.message;
+    $('loginName').innerHTML = '<option value="">Could not reach the cloud</option>';
+  } finally { idle(); }
+})();
+</script>
+</body>
+</html>
